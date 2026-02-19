@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akram | Cyber Security</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Courier New', monospace;
+}
+
+body{
+background:#000;
+color:#00ff88;
+overflow:hidden;
+text-align:center;
+}
+
+/* شاشة التحميل */
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.bar{
+width:70%;
+height:8px;
+background:#111;
+margin-top:20px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ff88,#00ffaa);
+animation:load 3s forwards;
+}
+
+@keyframes load{
+100%{width:100%;}
+}
+
+/* الواجهة الرئيسية */
+#main{
+display:none;
+padding-top:80px;
+animation:fade 1s forwards;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+font-size:40px;
+letter-spacing:3px;
+text-shadow:0 0 15px #00ff88;
+}
+
+p{
+margin-top:10px;
+color:#aaa;
+}
+
+.links{
+margin-top:40px;
+}
+
+a{
+display:block;
+margin:15px auto;
+width:250px;
+padding:12px;
+border:1px solid #00ff88;
+border-radius:30px;
+color:#00ff88;
+text-decoration:none;
+transition:0.3s;
+}
+
+a:hover{
+background:#00ff88;
+color:#000;
+box-shadow:0 0 20px #00ff88;
+}
+
+.counter{
+margin-top:40px;
+font-size:14px;
+color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<h2>جاري فحص النظام ...</h2>
+<div class="bar">
+<div class="progress"></div>
+</div>
+</div>
+
+<div id="main">
+<h1>AKRAM</h1>
+<p>Software Engineer | Cyber Security Specialist</p>
+
+<div class="links">
+
+<a href="https://wa.me/9647883885156?text=مرحبا%20انا%20اكرم%20مهندس%20برمجيات%20واختصاص%20امن%20سيبراني%20قل%20لي%20بماذا%20اساعدك">
+📱 WhatsApp +964 788 388 5156
+</a>
+
+<a href="https://t.me/cyber_8080">
+🟣 Telegram @cyber_8080
+</a>
+
+<a href="https://instagram.com/a.m_o.2">
+📸 Instagram @a.m_o.2
+</a>
+
+</div>
+
+<div class="counter">
+عدد الزوار: <span id="visits">0</span>
+</div>
+
+</div>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+document.getElementById("main").style.display="block";
+document.body.style.overflow="auto";
+},3000);
+
+if(localStorage.visits){
+localStorage.visits = Number(localStorage.visits)+1;
+}else{
+localStorage.visits = 1;
+}
+document.getElementById("visits").innerText = localStorage.visits;
+</script>
+
+</body>
+</html>
